@@ -1,0 +1,162 @@
+API_BASE_URL=http://localhost:5000/api
+
+###
+# Authentication Endpoints
+###
+
+### Register User
+POST {{API_BASE_URL}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "password": "password123",
+  "phone": "9876543210"
+}
+
+### Login User
+POST {{API_BASE_URL}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "password": "password123"
+}
+
+### Get Current User
+GET {{API_BASE_URL}}/auth/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+###
+# User Endpoints
+###
+
+### Get All Users (Admin Only)
+GET {{API_BASE_URL}}/users
+Authorization: Bearer your_admin_token
+
+### Get Single User
+GET {{API_BASE_URL}}/users/USER_ID
+Authorization: Bearer your_token
+
+### Update User
+PUT {{API_BASE_URL}}/users/USER_ID
+Content-Type: application/json
+Authorization: Bearer your_token
+
+{
+  "name": "Jane Doe",
+  "email": "jane@example.com",
+  "phone": "9876543211"
+}
+
+### Delete User (Admin Only)
+DELETE {{API_BASE_URL}}/users/USER_ID
+Authorization: Bearer your_admin_token
+
+### Get User Dashboard
+GET {{API_BASE_URL}}/users/USER_ID/dashboard
+Authorization: Bearer your_token
+
+###
+# Address Endpoints
+###
+
+### Create Address
+POST {{API_BASE_URL}}/addresses
+Content-Type: application/json
+Authorization: Bearer your_token
+
+{
+  "addressType": "home",
+  "fullName": "John Doe",
+  "phone": "9876543210",
+  "street": "123 Main Street, Apartment 4B",
+  "city": "New York",
+  "state": "NY",
+  "pinCode": "100001",
+  "country": "USA",
+  "isDefault": true
+}
+
+### Get All Addresses
+GET {{API_BASE_URL}}/addresses
+Authorization: Bearer your_token
+
+### Get Single Address
+GET {{API_BASE_URL}}/addresses/ADDRESS_ID
+Authorization: Bearer your_token
+
+### Update Address
+PUT {{API_BASE_URL}}/addresses/ADDRESS_ID
+Content-Type: application/json
+Authorization: Bearer your_token
+
+{
+  "addressType": "office",
+  "fullName": "John Doe",
+  "phone": "9876543210",
+  "street": "456 Business Park",
+  "city": "New York",
+  "state": "NY",
+  "pinCode": "100002",
+  "country": "USA",
+  "isDefault": false
+}
+
+### Delete Address
+DELETE {{API_BASE_URL}}/addresses/ADDRESS_ID
+Authorization: Bearer your_token
+
+###
+# Health Check
+###
+
+### Server Health
+GET {{API_BASE_URL}}/health
+
+###
+# Sample Token Response
+###
+
+# After login or register, you'll receive:
+# {
+#   "success": true,
+#   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY1YTEyMzQ1Njc4OTBhYmMxMjM0NTY3OCIsImlhdCI6MTcwNTA2OTk2NywiZXhwIjoxNzA1Njc0NzY3fQ.abc123...",
+#   "user": {
+#     "id": "65a1234567890abc1234567",
+#     "name": "John Doe",
+#     "email": "john@example.com",
+#     "phone": "9876543210",
+#     "role": "user"
+#   }
+# }
+
+###
+# Error Response Examples
+###
+
+# Missing required fields:
+# {
+#   "success": false,
+#   "message": "Please provide all required fields"
+# }
+
+# Invalid credentials:
+# {
+#   "success": false,
+#   "message": "Invalid credentials"
+# }
+
+# Unauthorized:
+# {
+#   "success": false,
+#   "message": "Not authorized to access this route"
+# }
+
+# Forbidden:
+# {
+#   "success": false,
+#   "message": "User role 'user' is not authorized to access this route"
+# }
